@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Connections | Personalised NDIS Support</title>
+<link rel="icon" href="mark.jpg">
+<link rel="stylesheet" href="style.css">
+<body id="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol></svg>
+<header><div class="wrap">
+<a class="logo" href="#home"><img src="mark.jpg" alt="">True Connections</a>
+<nav id="menu"><a href="#home">Home</a><a href="#services">Our Services</a><a href="#about">About Us</a><a href="https://www.trueconnections.com.au/testimonials">Testimonials</a><a href="https://www.trueconnections.com.au/blog/">News</a><a href="#contact">Contact</a><a class="btn mobile" href="https://www.trueconnections.com.au/referral">Make a Referral</a></nav>
+<a class="btn" href="https://www.trueconnections.com.au/referral">Make a Referral <svg><use href="#arrow"/></svg></a>
+<button aria-expanded="false" aria-controls="menu" aria-label="Toggle menu"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div></header>
+<main>
+<section class="intro"><div class="wrap hero">
+<div class="copy">
+<div class="label"><i></i>Registered NDIS Provider</div>
+<h1>We see you.<br>We connect.<br>We create <em>change.<svg viewBox="0 0 240 18" preserveAspectRatio="none"><path d="M4 15Q100 -4 236 9Q110 5 4 15" fill="#ffc710" stroke="#ffc710" stroke-width="4"/></svg></em></h1>
+<p>We support you and your family to make your own choices, overcome challenges and find more joy in everyday life.</p>
+<div class="actions"><a class="btn" href="#services">Our Services <svg><use href="#arrow"/></svg></a>
+<a class="call" href="https://calendly.com/irma-trueconnections/20"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M9 15l2 2 4-4"/></svg>Book a free 20-min call</a></div>
+</div>
+<div class="photo">
+<img src="kitchen.jpg" alt="Two people smiling together as they prepare food in a kitchen">
+<svg class="rays" viewBox="0 0 96 90"><path d="M12 69l32 3M24 29l33 23M68 6l6 32"/></svg>
+<svg class="heart" viewBox="0 0 142 128"><path d="M64 117C45 99 6 65 10 32C14 -1 54 12 66 54C79 3 137 0 130 42C125 72 78 104 52 120"/></svg>
+</div>
+</div></section>
+<section class="wrap block" id="services">
+<div class="label">Our Services</div><h2>How we can help</h2>
+<div class="cards">
+<a href="https://www.trueconnections.com.au/behaviour-support-consultant">
+<svg viewBox="0 0 48 48"><path d="M24 23C1 10 20 1 24 10C30 0 46 11 24 23ZM23 43V32L13 22Q7 20 10 26L16 32M9 22L7 13Q4 9 2 14L4 30L14 41M25 43V32L35 22Q41 20 38 26L32 32M39 22L41 13Q44 9 46 14L44 30L34 41"/></svg>
+<h3>Behaviour Support</h3><p>Understand what behaviour communicates and build practical skills for everyday situations.</p></a>
+<a href="https://www.trueconnections.com.au/support-coordination">
+<svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="6"/><circle cx="9" cy="36" r="6"/><circle cx="39" cy="36" r="6"/><path d="M6 24Q7 16 13 12M35 12Q41 16 42 24M20 40Q24 42 28 40M24 16v9l10 7M24 25l-10 7"/></svg>
+<h3>Support Coordination</h3><p>Make sense of your NDIS plan and connect with providers who suit your goals and needs.</p></a>
+<a href="https://www.trueconnections.com.au/psychosocial-recovery-coaching">
+<svg viewBox="0 0 48 48"><path d="M24 43V31Q23 12 44 10Q45 30 24 31ZM24 36Q3 35 4 16Q22 16 24 36ZM24 31l11-11M24 36L13 25"/><circle cx="21" cy="9" r="5"/></svg>
+<h3>Psychosocial Recovery Coaching</h3><p>Work alongside a recovery coach to build confidence, strengthen relationships and pursue your goals.</p></a>
+</div></section>
+<section id="about"><div class="wrap block"><img src="group.jpg" alt="A group joining hands outdoors"><div><div class="label">About us</div><h2>By your side</h2><p>At True Connections, we start by listening to you. Together with your family and providers, we find ways to make daily life work better for you.</p><div class="actions"><a class="btn" href="https://www.trueconnections.com.au/meet-the-team">Meet the Team <svg><use href="#arrow"/></svg></a><a href="https://www.trueconnections.com.au/founder">Our founder</a></div></div></div></section>
+</main>
+<footer class="wrap block" id="contact"><h2>Let’s connect</h2><a href="mailto:support@trueconnections.com.au">support@trueconnections.com.au</a>
+<div class="actions"><a class="btn" href="https://calendly.com/irma-trueconnections/20">Book a free 20-min call</a><a href="https://www.trueconnections.com.au/contact-us">Contact us ↗</a></div></footer>
+<script>
+const toggle=document.querySelector('button'),nav=document.querySelector('nav');
+function menu(open){nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',open)}
+toggle.onclick=()=>menu(!nav.classList.contains('open'));
+document.onclick=e=>{if(!toggle.contains(e.target))menu(false)};
+document.onkeydown=e=>{if(e.key==='Escape') menu(false)};
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+if(entry.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(entry.target.id||'home')))
+}),{rootMargin:'-10% 0px -45%'});
+document.querySelectorAll('main>section,footer').forEach(s=>observer.observe(s))
+</script>
+</body></html>

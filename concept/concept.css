@@ -1,0 +1,48 @@
+.landing,#stories,footer{background:var(--cream)}
+.landing{padding:4vw 0 5vw}
+h1{text-align:center;margin:0 0 3vw;font-size:clamp(40px,4.65vw,76px)}
+h1 svg{width:.73em;height:.73em;stroke:#ffc710;stroke-width:6;vertical-align:top;transform:translateY(-15%)}
+.paths,.split,.options{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+article{background:#e2f5eb;overflow:hidden;border-radius:30px;display:flex;flex-direction:column;color:#076943}
+article+article{background:#e1f3fa;color:#166886}
+article img{width:100%;height:clamp(220px,18vw,320px);object-fit:cover;object-position:center 40%}
+.story{padding:30px 6% 34px;display:flex;flex-direction:column;align-items:start;flex:1;position:relative}
+.story>svg{width:60px;height:60px;padding:12px;border-radius:50%;background:white;position:absolute;top:-33px;right:6%;stroke-width:2.6}
+.story h2{font-size:clamp(27px,2.45vw,40px);margin:4px 0 12px}
+.story p,details{font-size:clamp(17px,1.28vw,20px);line-height:1.55;max-width:none;color:#354942}
+.story a,#team a{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+.story a:hover,#team a:hover{text-decoration:underline}
+.split{gap:8%;grid-template-columns:46% 46%;align-items:center}
+details{border-bottom:1px solid #ddd;padding:15px 0}
+summary{cursor:pointer;list-style:none;font-weight:600;color:var(--ink);font-size:21px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';float:right;color:var(--green)}
+details[open] summary{margin-bottom:12px}
+details[open] summary:after{content:'−'}
+.options{grid-template-columns:repeat(3,1fr);text-align:left;align-items:start}
+.options img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover;border-radius:22px;margin-bottom:20px}
+.options a{padding:28px;background:#e2f5eb;font-weight:600;font-size:21px;border-radius:18px}
+.options a:nth-child(2){background:#e1f3fa}
+.options a:last-child{background:#faedf6}
+#programs,#stories,.reviews{text-align:center}
+#programs .btn,.reviews .btn{margin:32px auto 0}
+#services,#team{padding-top:12px}
+#stories .label{justify-content:center}
+blockquote{font:italic clamp(25px,2.4vw,36px)/1.4 Georgia;max-width:790px;margin:25px auto}
+#stories button{display:inline-block;border:1px solid;border-radius:50%;font-size:22px;padding:7px;width:46px;height:46px;margin:12px 6px;color:var(--green);background:white;cursor:pointer}
+#stories a{display:block;margin-top:12px}
+.reviews p{margin:auto}
+.portraits{display:flex;gap:12px}
+.portraits img{width:110px;height:130px;object-fit:cover;border-radius:60px}
+#team a{color:var(--green)}
+@media(max-width:900px){
+.options,.paths,.split{grid-template-columns:1fr;gap:28px}
+.wrap:not(header .wrap){max-width:620px}
+.landing{padding:38px 0}
+h1{margin:0 auto 32px;font-size:clamp(35px,8vw,47px);max-width:10em}
+article img{height:auto;aspect-ratio:1.9}
+.story>svg{width:48px;height:48px;top:-24px;padding:9px}
+.story{padding:24px}
+figure{margin:0}
+}
+:root{scroll-behavior:auto}
