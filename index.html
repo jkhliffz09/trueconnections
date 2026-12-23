@@ -5,12 +5,14 @@
 <title>True Connections | Personalised NDIS Support</title>
 <link rel="icon" href="mark.jpg">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="concept/concept.css">
+
+<link rel="stylesheet" href="pages.css">
 <body id="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol></svg>
 <header><div class="wrap">
-<a class="logo" href="#home"><img src="mark.jpg" alt="">True Connections</a>
-<nav id="menu"><a href="#home">Home</a><a href="#values">Our Values</a><a href="#programs">Programs</a><a href="#services">Services</a><a href="#stories">Testimonials</a><a href="#team">Our Team</a><a class="btn mobile" href="https://www.trueconnections.com.au/referral">Make a Referral</a></nav>
-<a class="btn" href="https://www.trueconnections.com.au/referral">Make a Referral <svg><use href="#arrow"/></svg></a>
+<a class="logo" href="./"><img src="mark.jpg" alt="">True Connections</a>
+<nav id="menu"><a href="./">Home</a><a href="our-services/">Services</a><a href="about/">About us</a><a href="testimonials/">Testimonials</a><a href="blog/">News</a><a href="contact-us/">Contact us</a><a class="btn mobile" href="referral/">Make a Referral</a></nav>
+<a class="btn" href="referral/">Make a Referral <svg><use href="#arrow"/></svg></a>
 <button aria-expanded="false" aria-controls="menu" aria-label="Toggle menu"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
 </div></header>
 <main>
@@ -52,38 +54,21 @@
 <a class="btn" href="https://calendly.com/irma-trueconnections/20">Book a free 20-min call <svg><use href="#arrow"/></svg></a>
 </section>
 <section id="services" class="block wrap"><h2>Our services</h2><div class="options">
-<a href="https://www.trueconnections.com.au/contact-us">Community Access ↗</a>
-<a href="https://www.trueconnections.com.au/support-coordination">Support Coordination ↗</a>
-<a href="https://www.trueconnections.com.au/behaviour-support-consultant">Behaviour Support ↗</a>
-</div></section>
+<a href="contact-us/">Community Access →</a>
+<a href="support-coordination/">Support Coordination →</a>
+<a href="behaviour-support-consultant/">Behaviour Support →</a>
+</div><a class="more" href="our-services/">Explore all services →</a></section>
 <section id="stories" class="block"><div class="wrap">
 <div class="label">Testimonials</div><h2>In families’ words</h2>
 <figure aria-live="polite"><blockquote>“They can cut through red tape and provide results, which lessens the stress on carers.”</blockquote><figcaption>Andrew K · Parent</figcaption></figure>
 <figure hidden><blockquote>“I now have some semblance of a life and believe my future is looking brighter.”</blockquote><figcaption>Debra A · Sister</figcaption></figure>
 <button aria-label="Previous testimonial">←</button><button aria-label="Next testimonial">→</button>
-<a href="https://www.trueconnections.com.au/testimonials">Read all testimonials ↗</a>
+<a href="testimonials/">Read all testimonials →</a>
 </div></section>
-<section class="wrap block reviews"><h2>Share your experience</h2><p>Your feedback helps other families get to know us.</p><a class="btn" href="mailto:support@trueconnections.com.au?subject=Google%20review%20link%20request">Request a Google review link ↗</a></section>
+<section class="wrap block reviews"><h2>Share your experience</h2><p>Your feedback helps other families get to know us.</p><a class="btn" href="mailto:support@trueconnections.com.au?subject=Google%20review%20link%20request">Request a Google review link →</a></section>
 <section class="wrap block split" id="team">
-<div><div class="portraits"><img src="concept/michelle.jpg" alt="Michelle Crosby"><img src="concept/brandi.jpg" alt="Brandi Humes"></div><h2>Meet the team</h2><p>Get to know Michelle, Brandi and the people who work alongside you and your family.</p><a href="https://www.trueconnections.com.au/meet-the-team">View all staff →</a></div>
-<div><div class="portraits"><img src="concept/founder.jpg" alt="Irma Hilkens with a child"></div><h2>Meet the founder</h2><p>Hendrika (Irma) Hilkens founded True Connections in 2018 to help people feel heard and valued in their care.</p><a href="https://www.trueconnections.com.au/founder">Read Irma’s story →</a></div>
+<div><div class="portraits"><img src="concept/michelle.jpg" alt="Michelle Crosby"><img src="concept/brandi.jpg" alt="Brandi Humes"></div><h2>Meet the team</h2><p>Get to know Michelle, Brandi and the people who work alongside you and your family.</p><a href="meet-the-team/">View all staff →</a></div>
+<div><div class="portraits"><img src="concept/founder.jpg" alt="Irma Hilkens with a child"></div><h2>Meet the founder</h2><p>Hendrika (Irma) Hilkens founded True Connections in 2018 to help people feel heard and valued in their care.</p><a href="founder/">Read Irma’s story →</a></div>
 </section>
 </main>
-<footer class="wrap block" id="contact"><h2>Let’s connect</h2><a href="mailto:support@trueconnections.com.au">support@trueconnections.com.au</a>
-<div class="actions"><a class="btn" href="https://calendly.com/irma-trueconnections/20">Book a free 20-min call</a><a href="https://www.trueconnections.com.au/contact-us">Contact us ↗</a></div></footer>
-<script>
-const toggle=document.querySelector('button'),nav=document.querySelector('nav');
-function menu(open){nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',open)}
-toggle.onclick=()=>menu(!nav.classList.contains('open'));
-document.onclick=e=>{if(!toggle.contains(e.target))menu(false)};
-document.onkeydown=e=>{if(e.key==='Escape') menu(false)};
-document.querySelectorAll('#stories button').forEach(b=>b.onclick=()=>document.querySelectorAll('figure').forEach(f=>f.hidden=!f.hidden))
-const reveal=()=>{const el=document.getElementById(location.hash.slice(1));if(el?.tagName==='DETAILS'){el.open=true; el.scrollIntoView()}}
-window.addEventListener('hashchange',reveal);reveal()
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-if(entry.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(entry.target.id||'home')))
-}),{rootMargin:'-10% 0px -45%'});
-document.querySelectorAll('main>section').forEach(s=>observer.observe(s))
-
-</script>
-</body></html>
+<footer class="sitefoot"><div class="wrap"><div><a class="logo" href="./"><img src="mark.jpg" alt="">True Connections</a><a href="mailto:support@trueconnections.com.au">support@trueconnections.com.au</a><a href="https://calendly.com/irma-trueconnections/20">Book a free 20-minute call ↗</a></div><div><b>Services</b><a href="behaviour-support-consultant/">Behaviour Support</a><a href="support-coordination/">Support Coordination</a><a href="psychosocial-recovery-coaching/">Recovery Coaching</a></div><div><b>About us</b><a href="founder/">Founder</a><a href="meet-the-team/">Meet the team</a><a href="testimonials/">Testimonials</a></div><div><b>Get in touch</b><a href="contact-us/">Contact us</a><a href="referral/">Make a referral</a><a href="blog/">News</a></div></div></footer><script src="site.js"></script></body></html>
