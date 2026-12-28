@@ -44,7 +44,7 @@ if (quotes) {
   schedule()
 }
 
-// A visitor can close a program and follow the same hash link again.
+// Keep existing direct links to individual programs working.
 function revealProgram() {
   const program = document.getElementById(location.hash.slice(1))
   if (program?.matches('#programs details')) {
@@ -52,11 +52,6 @@ function revealProgram() {
     program.scrollIntoView({block: 'center'})
   }
 }
-document.querySelectorAll('.story a').forEach(link => {
-  link.addEventListener('click', () => {
-    document.getElementById(link.hash.slice(1)).open = true
-  })
-})
 window.addEventListener('hashchange', revealProgram)
 revealProgram()
 if(location.protocol==='file:')document.querySelectorAll('a[href$="/"]').forEach(a=>{
@@ -65,6 +60,11 @@ if(location.protocol==='file:')document.querySelectorAll('a[href$="/"]').forEach
 document.querySelectorAll('nav a').forEach(a=>{
  if(a.pathname===location.pathname)a.setAttribute('aria-current','page')
 })
+const reviews = document.querySelector('[data-review-url]')
+if (reviews?.dataset.reviewUrl.startsWith('https://')) {
+  reviews.querySelector('a').href = reviews.dataset.reviewUrl
+  reviews.hidden = false
+}
 const email=document.querySelector('#email')
 if(email){
  email.onsubmit=e=>{
