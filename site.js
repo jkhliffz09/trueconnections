@@ -4,9 +4,61 @@ function menu(open){nav.classList.toggle('open',open);toggle.setAttribute('aria-
 toggle.onclick=()=>menu(!nav.classList.contains('open'));
 document.onclick=e=>{if(!toggle.contains(e.target))menu(false)};
 document.onkeydown=e=>{if(e.key==='Escape') menu(false)};
-document.querySelectorAll('#stories button').forEach(b=>b.onclick=()=>document.querySelectorAll('figure').forEach(f=>f.hidden=!f.hidden))
-const reveal=()=>{const el=document.getElementById(location.hash.slice(1));if(el?.tagName==='DETAILS'){el.open=true; el.scrollIntoView()}}
-window.addEventListener('hashchange',reveal);reveal()
+const quotes = document.querySelector('#quotes')
+if (quotes) {
+  const slides = [...quotes.querySelectorAll('figure')]
+  const control = document.querySelector('#rotation')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let index = 0
+  let playing = !reduced.matches
+  let timer
+
+  function move(step) {
+    slides[index].hidden = true
+    index = (index + step + slides.length) % slides.length
+    slides[index].hidden = false
+  }
+  function schedule() {
+    clearInterval(timer)
+    if (playing && !document.hidden) timer = setInterval(() => move(1), 8500)
+    const action = playing ? 'Pause' : 'Play'
+    control.textContent = action
+    control.setAttribute('aria-label', action + ' testimonials')
+    quotes.setAttribute('aria-live', playing ? 'off' : 'polite')
+  }
+  function manual(step) {
+    move(step)
+    schedule()
+  }
+  control.previousElementSibling.onclick = () => manual(-1)
+  control.nextElementSibling.onclick = () => manual(1)
+  control.onclick = () => {
+    playing = !playing
+    schedule()
+  }
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) playing = false
+    schedule()
+  })
+  document.addEventListener('visibilitychange', schedule)
+  schedule()
+}
+
+// A visitor can close a program and follow the same hash link again.
+function revealProgram() {
+  const program = document.getElementById(location.hash.slice(1))
+  if (program?.matches('#programs details')) {
+    program.open = true
+    program.scrollIntoView({block: 'center'})
+  }
+}
+document.querySelectorAll('.story a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById(link.hash.slice(1)).open = true
+  })
+})
+window.addEventListener('hashchange', revealProgram)
+revealProgram()
 if(location.protocol==='file:')document.querySelectorAll('a[href$="/"]').forEach(a=>{
  if(a.protocol==='file:')a.href+='index.html'
 })
