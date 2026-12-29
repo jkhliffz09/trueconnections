@@ -139,6 +139,8 @@ nav.open{max-height:70vh;overflow:auto}
 #programs{border-top:1px solid #dae6df}
 #programs h3{font:italic clamp(24px,2.2vw,34px) Georgia;color:var(--green);margin:-6px auto 18px}
 #programs .options{margin-top:30px}
+#programs details p{font:inherit;color:inherit;max-width:none}
+#programs details p+p{margin-top:1em}
 #programs .btn{margin:0}
 #programs summary{position:relative;padding-bottom:4px}
 #programs summary:after{float:none;position:absolute;right:10px;top:10px;border-radius:50%;background:white;width:34px;text-align:center}
