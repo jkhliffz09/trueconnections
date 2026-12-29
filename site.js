@@ -57,14 +57,22 @@ revealProgram()
 if(location.protocol==='file:')document.querySelectorAll('a[href$="/"]').forEach(a=>{
  if(a.protocol==='file:')a.href+='index.html'
 })
-document.querySelectorAll('nav a').forEach(a=>{
- if(a.pathname===location.pathname)a.setAttribute('aria-current','page')
-})
-const reviews = document.querySelector('[data-review-url]')
-if (reviews?.dataset.reviewUrl.startsWith('https://')) {
-  reviews.querySelector('a').href = reviews.dataset.reviewUrl
-  reviews.hidden = false
+// Match both GitHub Pages directory URLs and local index.html previews.
+const pagePath = path => path.replace(/index\.html$/, '').replace(/\/$/, '')
+const currentPath = pagePath(location.pathname)
+const sectionParents = {
+  'support-coordination': 'our-services',
+  'behaviour-support-consultant': 'our-services',
+  'meet-the-team': 'about',
+  founder: 'about',
+  contact: 'contact-us'
 }
+const section = sectionParents[currentPath.split('/').pop()]
+nav.querySelectorAll('a:not(.btn)').forEach(link => {
+  const path = pagePath(link.pathname)
+  if (path === currentPath) link.setAttribute('aria-current', 'page')
+  else if (section && path.endsWith('/' + section)) link.setAttribute('aria-current', 'location')
+})
 const email=document.querySelector('#email')
 if(email){
  email.onsubmit=e=>{

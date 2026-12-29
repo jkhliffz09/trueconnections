@@ -84,13 +84,16 @@ header,.sitefoot,.notice,.guide,#worksheet .actions,#worksheet input:not([type=c
 .enquire{display:inline-flex;align-items:center;gap:8px;color:#114c39;font-weight:700;background:#ffdc66;border-radius:30px;padding:7px 15px}
 .logo{font-family:Figtree,sans-serif;letter-spacing:-.045em;color:#143b32;white-space:nowrap}
 nav{gap:clamp(4px,.55vw,10px)}
-nav a:not(.btn){background:#f1f8f4;color:#096440;border-radius:24px;padding:10px clamp(10px,1vw,17px);white-space:nowrap}
-nav a:nth-child(2){background:#f2f8fa;color:#0d6079}
-nav a:nth-child(3){background:#fdf8ec;color:#715000}
-nav a:nth-child(4){background:#faf3f8;color:#842069}
-nav a:nth-child(5){background:#fdf4f4;color:#a8152d}
-nav a:nth-child(6){background:#f2f8f7;color:#155e56}
-nav a:not(.btn):is(:hover,[aria-current]){box-shadow:inset 0 0 0 1px currentColor}
+nav a:not(.btn){color:var(--ink);border-radius:24px;padding:10px clamp(10px,1vw,17px);white-space:nowrap}
+nav a:not(.btn)[aria-current]{background:#e3f4eb;color:#096440;box-shadow:inset 0 0 0 1px #97ccb4}
+@media(hover:hover){
+ nav a:not(.btn):not([aria-current]):hover{background:var(--tab-bg,#edf7f1);color:var(--tab-ink,#096440)}
+ nav a:nth-child(2){--tab-bg:#e4f5fc;--tab-ink:#0d6079}
+ nav a:nth-child(3){--tab-bg:#fff4cc;--tab-ink:#715000}
+ nav a:nth-child(4){--tab-bg:#fbeaf6;--tab-ink:#842069}
+ nav a:nth-child(5){--tab-bg:#ffecef;--tab-ink:#a8152d}
+ nav a:nth-child(6){--tab-bg:#e5f6f4;--tab-ink:#155e56}
+}
 nav.open{max-height:70vh;overflow:auto}
 @media(min-width:1101px) and (max-width:1250px){
  header .wrap{width:94%}
@@ -108,9 +111,9 @@ nav.open{max-height:70vh;overflow:auto}
 }
 
 /* Home */
-.landing{padding-top:clamp(30px,3.2vw,50px)}
-.provider,#values .label{justify-content:center}
-.provider{margin-bottom:16px;letter-spacing:1.6px}
+.landing{padding-top:clamp(16px,1.6vw,26px)}
+#values .label{justify-content:center}
+.provider{display:block;width:clamp(144px,12vw,178px);height:auto;margin:0 auto 12px}
 .landing h1{font-size:clamp(40px,4.5vw,76px)}
 #values,.empty-news{text-align:center}
 .mission h2 em{display:block}
@@ -220,6 +223,19 @@ nav.open{max-height:70vh;overflow:auto}
  .draft{flex-direction:column;align-items:start;gap:10px}
  .mission .actions{gap:18px;flex-wrap:wrap}
  .landing h1 em{white-space:nowrap}
- .provider{font-size:11px}
  #stories blockquote{font-size:22px}
+}
+
+/* Keep a white margin around the supplied QR code for scanning. */
+.reviews{display:flex;justify-content:space-between;align-items:center;gap:32px;max-width:1000px;text-align:left;margin:64px auto 0;padding:clamp(24px,4vw,56px);background:#f1f8f4;border-radius:28px}
+.reviews h2{margin:0 0 14px;font-size:clamp(30px,3.2vw,44px)}
+.reviews p{margin:0}
+.reviews .btn{margin:24px 0 0}
+.reviews figure{margin:0;text-align:center;flex:none}
+.reviews img{display:block;box-sizing:content-box;margin:auto;padding:18px;background:#fff;border-radius:14px;image-rendering:pixelated}
+.reviews figcaption{margin-top:10px;font-size:15px}
+.inside .reviews{margin:0 auto 64px}
+@media(max-width:760px){
+ .reviews{flex-direction:column;text-align:center;margin-top:40px;gap:24px}
+ .reviews .btn{margin:20px auto 0}
 }
