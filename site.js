@@ -139,16 +139,17 @@ const currentPath = pagePath(location.pathname)
 const sectionParents = {
   'support-coordination': 'our-services',
   'behaviour-support-consultant': 'our-services',
-  'meet-the-team': 'about',
-  founder: 'about',
   contact: 'contact-us'
 }
 const section = sectionParents[currentPath.split('/').pop()]
-nav.querySelectorAll('a:not(.btn)').forEach(link => {
-  const path = pagePath(link.pathname)
-  if (path === currentPath) link.setAttribute('aria-current', 'page')
-  else if (section && path.endsWith('/' + section)) link.setAttribute('aria-current', 'location')
-})
+const navLinks = [...nav.querySelectorAll('a:not(.btn)')]
+const currentPage = navLinks.find(link => pagePath(link.pathname) === currentPath)
+if (currentPage) {
+  currentPage.setAttribute('aria-current', 'page')
+} else if (section) {
+  const parent = navLinks.find(link => pagePath(link.pathname).endsWith('/' + section))
+  parent?.setAttribute('aria-current', 'location')
+}
 const email=document.querySelector('#email')
 if(email){
  // The target already exists. Refocus it even on repeat visits to the same hash.
