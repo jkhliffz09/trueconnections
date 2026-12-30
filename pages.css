@@ -263,40 +263,29 @@ nav.open{max-height:70vh;overflow:auto}
 #email:target,#email:focus{outline:2px solid var(--green);outline-offset:4px}
 .pair .actions{flex-wrap:wrap;margin-top:24px}
 .pair .actions .btn{margin:0}
-.contact-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:44px}
-.contact-options>*{display:grid;align-content:start;gap:8px;border-radius:22px;padding:24px;background:#e9f7ef}
-.contact-options a:nth-child(2){background:#e9f6fb}
+.contact-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:44px}
+.contact-options>a{display:grid;align-content:center;gap:8px 18px;border-radius:22px;padding:24px;background:#e9f6fb}
 .contact-options a:hover strong{text-decoration:underline;text-underline-offset:4px}
 .contact-options strong{font-size:22px;letter-spacing:-.025em}
 .contact-options span{color:#125c44;line-height:1.4}
+.contact-options strong span{white-space:nowrap;color:inherit;line-height:inherit;font-size:inherit}
 .contact-options svg{width:26px;height:26px;margin-bottom:8px;color:var(--green)}
-.booking-option{position:relative;background:#fcf7ec}
-.booking-link{width:fit-content;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.booking-option small{font-size:14px;color:#575b55;line-height:1.4}
-.booking-qr{position:absolute;right:16px;top:50%;transform:translateY(-50%);padding:12px;background:white;border-radius:12px}
+.contact-options .booking-link{grid-template-columns:minmax(0,1fr) auto;background:#fcf7ec}
+.booking-copy{display:grid;align-content:center;gap:inherit}
+.booking-qr{align-self:center;padding:12px;background:white;border-radius:12px}
 /* The supplied QR has white modules on a transparent background. */
 .booking-qr img{display:block;filter:brightness(0)}
-@media(min-width:761px){
- .contact-options{grid-template-columns:1fr 1fr 1.45fr}
- .contact-options .booking-option{padding-right:165px;min-height:168px}
-}
-@media(min-width:761px) and (max-width:1050px){
- .contact-options{grid-template-columns:repeat(2,minmax(0,1fr))}
- .contact-options .booking-option{grid-column:1/-1;min-height:144px}
-}
 @media(max-width:1050px){
- .booking-qr{padding:9px;right:12px}
+ .contact-options>a{padding:18px;column-gap:12px}
+ .booking-qr{padding:9px}
  .booking-qr img{width:88px;height:88px}
- .contact-options .booking-option{padding-right:127px}
 }
 @media(max-width:760px){
- .booking-option small{grid-column:2}
- .contact-options .booking-option{min-height:130px;align-content:center}
-}
-@media(max-width:460px){
- .contact-options .booking-option{grid-template-columns:1fr;gap:6px;padding-left:16px}
- .booking-option small{grid-column:1}
- .contact-options .booking-option svg{display:none}
+ .contact-options{grid-template-columns:1fr;gap:12px;margin-bottom:28px}
+ .contact-options>a{border-radius:16px;row-gap:5px}
+ .contact-options strong{font-size:19px}
+ .contact-options span{font-size:15px}
+ .contact-options svg{margin-bottom:4px}
 }
 .contact>*{min-width:0}
 .contact aside a{overflow-wrap:anywhere}
@@ -309,14 +298,8 @@ nav.open{max-height:70vh;overflow:auto}
 .support-workers+.actions{justify-content:center}
 @media(max-width:950px){
  .support-workers .directory{grid-template-columns:repeat(3,minmax(0,1fr))}
- .contact-options>*{padding:18px}
 }
 @media(max-width:760px){
- .contact-options{grid-template-columns:1fr;gap:10px;margin-bottom:28px}
- .contact-options>*{grid-template-columns:auto 1fr;column-gap:16px;row-gap:3px;border-radius:16px}
- .contact-options svg{grid-row:span 2;align-self:center;margin:0}
- .contact-options strong{font-size:19px}
- .contact-options span{font-size:15px}
  .directory.practitioners{grid-template-columns:1fr}
  .support-workers .directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .support-workers .staff{padding:20px 12px}
